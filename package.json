@@ -1,0 +1,41 @@
+{
+  "name": "@inkdropapp/markdown-parser-benchmark",
+  "version": "1.0.0",
+  "description": "Markdown parser performance benchmark: @inkdropapp/markdown-rs-node, satteri (native + WASM), and the mdast-util-from-markdown JS reference. Runs in Node and inside an Electron renderer (via Playwright), including an Option M IPC variant.",
+  "author": {
+    "name": "Takuya Matsuyama",
+    "email": "contact@inkdrop.app",
+    "url": "https://www.inkdrop.app/"
+  },
+  "type": "module",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/inkdropapp/markdown-parser-benchmark.git"
+  },
+  "bugs": {
+    "url": "https://github.com/inkdropapp/markdown-parser-benchmark/issues"
+  },
+  "homepage": "https://github.com/inkdropapp/markdown-parser-benchmark#readme",
+  "scripts": {
+    "bench": "node bench.mjs",
+    "build:renderer": "node build-renderer.cjs",
+    "bench:electron": "pnpm run build:renderer && node run-electron-bench.mjs",
+    "bench:electron:wasm": "pnpm run build:renderer && node run-electron-bench.mjs --wasm"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@inkdropapp/markdown-rs-node": "^0.0.2",
+    "@playwright/test": "^1.60.0",
+    "electron": "^42.1.0",
+    "mdast-util-from-markdown": "^2.0.3",
+    "mdast-util-gfm": "^3.1.0",
+    "micromark-extension-gfm": "^3.0.0",
+    "mitata": "^1.0.34",
+    "satteri": "^0.5.1"
+  },
+  "devDependencies": {
+    "@bruits/satteri-wasm32-wasi": "0.5.1",
+    "esbuild": "^0.28.0"
+  }
+}
